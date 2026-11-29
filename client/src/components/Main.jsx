@@ -15,7 +15,7 @@ import { useEffect , useRef, useState } from "react";
 import toast from "react-hot-toast";
 import Pagination from "./Pagination";
 import { getCategoryList, getProductsPage } from "../services/ProductServices";
-import { useParams } from "react-router";
+import { useNavigate ,useParams } from "react-router";
 import {  useThomman } from "../context/DataContext";
 
 const SORT_OPTIONS = [
@@ -30,7 +30,8 @@ const SORT_OPTIONS = [
 
 function Main({ status , searchInpValue}) {
 
-  const {products} = useThomman()
+  const {products} = useThomman();
+  const navigate = useNavigate();
     
   const [feedbackStatus, setFeedBackSideBar] = useState(false);
   const LIMIT = 12;
@@ -112,12 +113,15 @@ function Main({ status , searchInpValue}) {
               {
                 products
                 ?.filter((item , index , array) => 
-                  array.findIndex(item => category === item.category) === index
+                  array.findIndex(t => t.category === item.category) === index
                 )
                  .map((item ,i) => 
-                  <div key={i} className="flex items-center flex-wrap gap-5 py-5  lg:justify-around xl:justify-around">
+                  <div 
+                    key={i}
+                    onClick={() => navigate(`/Thomann/${encodeURIComponent(item.category)}`)}
+                    className="flex items-center flex-wrap gap-5 py-5 cursor-pointer lg:justify-around xl:justify-around hover:opacity-80 transition-opacity">
                       <img src={item.cat_img} className="w-[80%] lg:w-[30%]" alt={item.category}/>
-                      <p  className="xl:text-lg lg:text-lg text-[1.8rem] cursor-pointer hover:text-[#7E00F3]">{item.category}</p>
+                      <p className="xl:text-lg lg:text-lg text-[1.8rem] cursor-pointer hover:text-[#7E00F3]">{item.category}</p>
                   </div>
                 )
               }

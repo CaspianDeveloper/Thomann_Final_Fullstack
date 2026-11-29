@@ -1,8 +1,15 @@
 import { api } from "../api/axiosInstance";
 import { getErrorMessage } from "./AuthServices";
+import type {
+    ApiProduct,
+    Category,
+    LegacyProduct,
+    Paginated,
+    ProductQuery
+} from "../types/api";
 
 // Köhnə datada olan qısa başlıq (head_categ) yeni bazada saxlanılmır, Header üçün burada qalır.
-const HEAD_LABELS = {
+const HEAD_LABELS: Record<string, string> = {
     "Guitars and Basses": "Guit/Bass",
     "Drums and Percussion": "Drums",
     "Studio and Recording Equipment": "Studio",
@@ -18,16 +25,22 @@ const HEAD_LABELS = {
     "PA Equipment": "PA"
 };
 
-const CURRENCY_SYMBOLS = { USD: "$", EUR: "€", GBP: "£" };
+const CURRENCY_SYMBOLS: Record<string, string> = {
+    USD: "$",
+    EUR: "€",
+    GBP: "£"
+};
 
 // Yeni API məhsulunu komponentlərin gözlədiyi köhnə formata çevirlməsi.
-export function mapProduct(p, catImages = {}) {
+export function mapProduct(
+    p: ApiProduct,
+    catImages: Record<string, string | null> = {} 
+): LegacyProduct {
     const categoryName = p.category?.name ?? "";
     const images = p.images ?? [];
-    const thumbs = {};
-    for (let i = 0; i < 6; i++) {
-        thumbs[`thumb_img_${i + 1}`] = images[i] ?? p.image;
-    };
+    const thumb = (i: number) => images[i] ?? p.image;
+
+
 
     return {
         id: p.id,
@@ -35,7 +48,7 @@ export function mapProduct(p, catImages = {}) {
         category: categoryName,
         head_categ: HEAD_LABELS[categoryName] ?? categoryName,
         cat_img: catImages[categoryName] ?? "",
-        subCategory: p.subCategory,
+        subcategory: p.subcategory,
         brand: p.brand,
         brand_img: p.brandImg,
         price: p.price,
@@ -45,32 +58,44 @@ export function mapProduct(p, catImages = {}) {
         characterics: p.specs ?? {},
         availability: p.availability,
         rating: p.rating,
-        reviews_count: p.reviewCount,
+        reviews_count: p.reviewsCount,
         image: p.image,
         stock: p.stock,
-        ...thumbs
+        thumb_img_1: thumb(0),
+        thumb_img_2: thumb(1),
+        thumb_img_3: thumb(2),
+        thumb_img_4: thumb(3),
+        thumb_img_5: thumb(4),
+        thumb_img_6: thumb(5),
     };
 };
 
-async function getCategoryImages() {
+export async function getCategoryList(): Promise<Category[]> {
+    const { data } = await api.get<Category[] | { items: Category[] }>("/categories");
+    return Array.isArray(data) ? data : (data.items ?? []); 
+};
+
+async function getCategoryImages(): Promise<Record<string, string | null>> {
     try {
-        const { data } = await api.get("/categories");
-        const list = Array.isArray(data) ? data : data.items ?? [];
+        const list = await getCategoryList();
         return Object.fromEntries(list.map((c) => [c.name, c.imageUrl]));
     } catch {
         return {};
     }
 };
 
+
 // Server səhifələmə ilə işləyir (max limit 50), buna görə bütün səhifələr toplanır.
-export async function getAllProducts() {
+export async function getAllProducts(): Promise<LegacyProduct[]> {
     const catImages = await getCategoryImages();
-    const all = [];
+    const all: ApiProduct[] = [];
     let page = 1;
     let totalPages = 1;
 
     do {
-        const  { data } = await api.get("/products" , { params: { page, limit: 50 } });
+        const  { data } = await api.get<Paginated<ApiProduct>>("/products" , {
+             params: { page, limit: 50 }
+        });
         all.push(...data.items);
         totalPages = data.totalPages;
         page += 1;
@@ -79,23 +104,23 @@ export async function getAllProducts() {
     return all.map((p) => mapProduct(p, catImages));
 };
 
-export async function getCategoryList() {
-    const { data } = await api.get("/categories");
-    return Array.isArray(data) ? data : data.items ?? [];
-};
-
 // Serverdən bir səhifə məhsul (səhifələmə + axtarış + kateqoriya filtri)
-export async function getProductsPage({ page = 1 , limit = 12, search, category, sort}) {
+export async function getProductsPage(
+    query: ProductQuery = {}
+): Promise<Paginated<LegacyProduct>> {
+    const { page = 1, limit = 12, search, category, brand, minPrice, maxPrice, sort } = query;
+    
     try {
-        const { data } = await api.get("/products" , {
-            params: { page, limit, search, category, sort }
+        const { data } = await api.get<Paginated<ApiProduct>>("/products" , {
+            params: { page, limit, search, category, brand, minPrice, maxPrice, sort  }
         });
 
         return {
             items: data.items.map((p) => mapProduct(p)),
             page: data.page,
-            totalPages: data.totalPages,
-            total: data.total
+            limit: data.limit,
+            total: data.total,
+            totalPages: data.totalPages
         };
     } catch (error) {
         throw new Error(getErrorMessage(error, "Could not load products."));

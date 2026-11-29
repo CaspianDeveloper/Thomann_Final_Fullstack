@@ -7,7 +7,7 @@ const ThommanData = createContext();
 
 function DataContext({ children }) {
 
-    const [products, setProducts] = useState({});
+    const [products, setProducts] = useState([]); 
     const [countries , setCountries] = useState([]);
     const [error, setError] = useState(null);
     const [loader, setLoader] = useState(true);

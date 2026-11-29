@@ -1,7 +1,12 @@
-import {  useThomman } from "../context/DataContext"
-import {  useState } from "react"
-import { HiMiniXMark } from "react-icons/hi2"
+import {  useThomman } from "../context/DataContext";
+import {  useState } from "react";
+import { HiMiniXMark } from "react-icons/hi2";
+import { useMatch, useNavigate } from "react-router-dom";
 
+ 
+const BASE_ITEM = "py-2 px-2 rounded font-semibold text-[2rem] lg:text-lg xl:text-lg transition-colors duration-300";
+const ACTIVE_ITEM = "text-[#7E00F3] font-bold bg-gray-100 dark:text-white dark:bg-gray-700";
+const IDLE_ITEM = "cursor-pointer hover:text-[#7E00F3] hover:bg-gray-100 dark:hover:bg-gray-700";
 
 function CatalogSideBar({catalogStatus , setCatalogSideBar}) {
 
@@ -9,15 +14,27 @@ function CatalogSideBar({catalogStatus , setCatalogSideBar}) {
 
   const [activeTab, setActiveTab] = useState('products');
 
+  const match = useMatch("/Thomann/:category");
+  const activeCategory = match?.params.category ?? "";
+
+  const navigate = useNavigate();
+
+  function handleClick(name) {
+    if (activeTab !== "products") return; // Service və About Us bölmələri statik mətndir
+    navigate(name === "All products" ? "/Thomann" : `/Thomann/${encodeURIComponent(name)}`);
+    setCatalogSideBar(false);
+  };
+
   const getTabContent = () => {
     switch(activeTab) {
       case 'products': 
       return products ? 
-      products 
-      .filter((item , index , array) => 
+      ['All products' , ...products
+        .filter((item , index , array) => 
         array.findIndex(t => t.category === item.category) === index
       ) 
-      .map(item => item.category || item.head_categ) : [];
+      .map(item => item.category || item.head_categ)]
+       : [];
       
       case 'service' :
       return [
@@ -63,13 +80,24 @@ function CatalogSideBar({catalogStatus , setCatalogSideBar}) {
               <div className="px-2 py-6">
                   <div className="space-y-4">
                       {
-                        getTabContent().map((item , i) =>  
-                            item === '' ? (
-                                <div key={i} className="border-b border-gray-200 my-4"></div>
-                            ) : (
-                              <div key={i} className="py-2 cursor-pointer hover:text-[#7E00F3] font-semibold lg:text-lg xl:text-lg text-[2rem] px-2 transition-colors duration-300">{item}</div>
-                            )
-                        )
+                        getTabContent().map((item ,i) => {
+                          if (item === '') {
+                            return <div key={i} className="border-b border-gray-200 my-4"></div>
+                          }
+
+                          const isCategory = activeTab === "products";
+                          const isActive = isCategory && item === activeCategory;
+
+                          return (
+                            <div 
+                              key={i}
+                              onClick={() => handleClick(item)}
+                              aria-current={isActive ? "page" : undefined}
+                              className={`${BASE_ITEM} ${!isCategory ? 'cursor-default' : isActive ? ACTIVE_ITEM : IDLE_ITEM}`}>
+                                {item}
+                              </div>
+                          )
+                        })
                       }
                   </div>
               </div>
