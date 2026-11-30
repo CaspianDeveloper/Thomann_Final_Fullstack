@@ -84,9 +84,9 @@ function Header({ status , setStatus, setSearchValue}) {
                             
                                 theme === "light" ?  
                                 <Link to={"/Thomann"}>
-                                    <img src={thomannLogo} className="cursor-pointer shrink-0 p-1" alt="Thomann Logo IMG" />
+                                    <img src={thomannLogo} className="cursor-pointer shrink-0 p-1 w-[110px] h-auto" alt="Thomann Logo IMG" />
                                 </Link> :  <Link to={"/Thomann"}>
-                                    <img src={thomannDarkLogo} className="cursor-pointer shrink-0 p-5" alt="Thomann Logo IMG" />
+                                    <img src={thomannDarkLogo} className="cursor-pointer shrink-0 p-1 w-[110px] h-auto" alt="Thomann Dark Logo Svg" />
                                 </Link>
             
                        }
@@ -125,8 +125,8 @@ function Header({ status , setStatus, setSearchValue}) {
                     </div>
                     <div className="w-full flex items-center min-w-0 relative">
                         <input onChange={(e) => setSearchValue(e.target.value)} type="search" placeholder="Search" className="placeholder:text-gray-400 dark:bg-gray-700 placeholder:font-semibold w-full h-16 rounded-full px-14 py-2 placeholder:text-2xl text-4xl sm:text-base focus:outline-2 focus:outline-[#7E00F3]  sm:placeholder:text-lg placeholder:text-center border-0 outline-offset-0 p-5 outline-0 ring-0" />
-                        <div className="absolute -top-1.25 transform translate-y-1/2 left-2 sm:left-3">
-                            <PiMagnifyingGlassThin  onClick={() => setStatus(!status)} size={40} className="sm:w-6 sm:h-6e cursor-pointer" />
+                        <div className="absolute top-1/2  -translate-y-1/2 left-2 sm:left-3">
+                            <PiMagnifyingGlassThin  onClick={() => setStatus(!status)} size={40} className="sm:w-6 sm:h-6 cursor-pointer" />
                         </div>
                         <div className="p-2 cursor-pointer" >
                             <RxHamburgerMenu size={40} onClick={() => setCatalogSideBar(true)} />
@@ -176,9 +176,11 @@ function Header({ status , setStatus, setSearchValue}) {
                             </div>
                         </div>
                         <div className="px-5 xl:absolute xl:left-[35%] lg:absolute relative">
-                            <input  onChange={(e) => setSearchValue(e.target.value)} type="search" className="p-1  dark:bg-gray-700 focus:outline-2 focus:outline-[#7E00F3] rounded-full hover:outline-2 hover:outline-[#7E00F3]  dark:border-0 dark:hover:outline-[#01b4bc] dark:focus:outline-[#01b4bc]  hover:shadow-xl ring-0 border border-gray-300 px-7 placeholder:text-gray-400 text-black  xl:w-125 xl:px-10 xl:py-3 xl:placeholder:text-center placeholder:font-semibold tab:placeholder:text-center  dark:text-[#01b4bc]" placeholder="Search" />
-                            <div className="absolute -top-1 transform translate-y-1/2 left-6 -sm:top-1.5 xl:top-0 xl:left-7 sm:left-6">
-                                <PiMagnifyingGlassThin onClick={() => setStatus(!status)} size={20} className="sm:w-6 sm:h-6 cursor-pointer text-black dark:text-[#01b4bc]" />
+                            <div className="relative inline-block">
+                                <input  onChange={(e) => setSearchValue(e.target.value)} type="search" className="p-1 h-[38px] xl:h-auto dark:bg-gray-700 focus:outline-2 focus:outline-[#7E00F3] rounded-full hover:outline-2 hover:outline-[#7E00F3]  dark:border-0 dark:hover:outline-[#01b4bc] dark:focus:outline-[#01b4bc]  hover:shadow-xl ring-0 border border-gray-300 pl-[38px] pr-7 placeholder:text-gray-400 text-black  xl:w-125 xl:pl-14 xl:pr-10 xl:py-3 xl:placeholder:text-center placeholder:font-semibold tab:placeholder:text-center  dark:text-[#01b4bc]" placeholder="Search" />
+                                <div className="absolute -top-1 transform translate-y-1/2 left-6 -sm:top-1.5 xl:top-0 xl:left-7 sm:left-6">
+                                    <PiMagnifyingGlassThin onClick={() => setStatus(!status)} size={20} className="sm:w-6 sm:h-6 cursor-pointer text-black dark:text-[#01b4bc]" />
+                                </div>
                             </div>
                         </div>
                            <div>

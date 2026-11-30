@@ -14,10 +14,10 @@ function FlagsSideBar({ flagStatus , setFLagStatusSideBar }) {
 
   return (
     <>
-        <div onClick={() => setFLagStatusSideBar(false)} className={`${flagStatus ? 'opcity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} bg-black/50 fixed transition-all ease-in-out duration-500  inset-0 z-10`}>
+        <div onClick={() => setFLagStatusSideBar(false)} className={`${flagStatus ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} bg-black/50 fixed transition-all ease-in-out duration-500  inset-0 z-10`}>
             <div onClick={(e) => e.stopPropagation()} className={`
             ${flagStatus ? 'translate-x-0' : 'translate-x-full'}
-            xl:w-[450px] right-0 top-0 w-[600px] 
+            xl:w-[450px] right-0 top-0 w-[90vw]  max-w-[600px]
             transform transition-transform    duration-700 z-50 ease-in-out   
                 bg-[#fff] dark:bg-gray-800 dark:text-[#01b4bc] fixed h-full overflow-y-scroll`}>
                     <div className="flex justify-between  items-center p-5 border-b">

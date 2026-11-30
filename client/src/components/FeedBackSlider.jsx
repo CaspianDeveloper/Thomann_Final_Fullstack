@@ -6,7 +6,7 @@ function FeedBackSlider({feedbackStatus, setFeedBackSideBar}) {
   return (
     <>  
         <div onClick={() => setFeedBackSideBar(false)} className={`${feedbackStatus  ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} bg-black/50 inset-0 fixed z-10 transition-all duration-700`}>
-            <div onClick={(e) => e.stopPropagation()} className={` ${feedbackStatus ? 'translate-x-0' : 'translate-x-full'} bg-white dark:text-[#1ad1da] fixed right-0 h-full w-[700px] dark:bg-gray-800  lg:w-[500px] px-10 transition-all ease-in-out duration-700`}>
+            <div onClick={(e) => e.stopPropagation()} className={` ${feedbackStatus ? 'translate-x-0' : 'translate-x-full'} bg-white dark:text-[#1ad1da] fixed right-0 h-full w-[90vw] max-w-[700px] dark:bg-gray-800  lg:w-[500px] px-10 transition-all ease-in-out duration-700`}>
                 <div className="flex justify-between items-center pt-10">
                     <h4 className="capitalize text-[#1f1f1f] dark:text-[#1ad1da] font-bold text-[2rem] lg:text-xl xl:text-xl">your feedback</h4>
                     <HiXMark onClick={() => setFeedBackSideBar(false)}  className="cursor-pointer text-[3rem] lg:text-[4rem] hover:bg-gray-200/50 p-4 rounded-full hover:text-[#7E00F3] dark:hover:text-gray-800 transition-colors"  />

@@ -22,5 +22,9 @@
 }
 .dark ::-webkit-scrollbar-thumb{
     background: #01b4bc;
-};
+}
 
+@media (max-width: 639px) {
+    html { font-size: 50% }
+    svg { width: 3rem; height: 3rem; }
+}

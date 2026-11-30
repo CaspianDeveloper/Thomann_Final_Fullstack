@@ -38,8 +38,8 @@ function Basket() {
             </h1>
             {!basketElement || basketElement.length === 0 ? (
               <div className="h-[70dvh] p-10">
-                <div className="border relative p-10 mt-10 border-violet-600 rounded">
-                  <div className="absolute top-[-20px] left-[48%]">
+                <div className="border relative px-6 pt-12 pb-10 mt-10 border-violet-600 rounded">
+                  <div className="absolute -top-12 left-1/2 -translate-x-1/2">
                     <img
                       src="https://img.freepik.com/free-vector/hurt-face-emoji-illustration_23-2151345562.jpg?t=st=1757850347~exp=1757853947~hmac=6dd5fab34acab5af159da841b7842ababd86f8cdaa576bbeb62ca58db0dbbbbd&w=1480"
                       className="w-[50px]"

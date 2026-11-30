@@ -45,7 +45,7 @@ function UserLoginSideBar({ userStatus, setUserStatusSideBar}) {
 
         function handleEyeStatus() {
             setEyeStatus(!eyeStatus)
-        }
+        };
 
   return (
     <>
@@ -68,7 +68,7 @@ function UserLoginSideBar({ userStatus, setUserStatusSideBar}) {
                     <div>
                     <div className="flex justify-between  items-center p-[0_24px]">
                         <h4 className="text-[2rem] p-3 font-bold leading-10 lg:text-lg xl:text-lg">Customer Centre login</h4>            
-                        <HiMiniXMark className="cursor-pointer p-[5px_10px] mt-2  hover:text-[#7E00F3] text-[4rem] lg:text-[3rem] xl:text-[3rem]"  onClick={() => setUserStatusSideBar(false)} />
+                        <HiMiniXMark className="cursor-pointer mt-2 hover:text-[#7E00F3] text-[4rem] lg:text-[3rem] xl:text-[3rem]"  onClick={() => setUserStatusSideBar(false)} />
                     </div>
                     <div className="flex m-auto flex-col justify-center items-center py-4 px-4">
                         <div className="py-6 w-full">
