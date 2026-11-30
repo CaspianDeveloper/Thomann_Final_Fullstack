@@ -32,7 +32,7 @@ function Header({ status , setStatus, setSearchValue}) {
     const [catalogStatus, setCatalogSideBar] = useState(false);
     const { cartCount: basketCount, wishCount: favCount } = useShop();
     const [theme , setTheme] = useState(true);
-    
+    const [scrolled , setScrolled] = useState(false);
     
     const location = useLocation();
 
@@ -44,7 +44,13 @@ function Header({ status , setStatus, setSearchValue}) {
     const isSignInPage = location.pathname.startsWith("/register/sign-in");
     const isUserDashboardPage = location.pathname.startsWith("/userDashboard");
     
-
+    // Səhifə aşağı sürüşəndə başlığı "üzən" vəziyyətə keçirir.
+    useEffect(() => {
+        const onScroll = () => setScrolled(window.scrollY > 40);
+        onScroll();
+        window.addEventListener("scroll", onScroll, { passive: true });
+        return () => window.removeEventListener("scroll" , onScroll);
+    },[]);
 
     useEffect(() => {   
         setTheme(localStorage.getItem("theme") || "light")
@@ -76,7 +82,11 @@ function Header({ status , setStatus, setSearchValue}) {
                 catalogStatus={catalogStatus}
                 setCatalogSideBar={setCatalogSideBar} 
             />
-            <header className="p-5 bg-[#F3F3F3] dark:bg-gray-900   dark:text-[#01b4bc]">
+            <header className={`sticky z-30 transition-all duration-500 ease-out dark:text-[#01b4bc] ${
+                    scrolled
+                    ? "top-[10px] mx-[10px] rounded-2xl p-3 shadow-2xl bg-[#F3F3F3]/20 dark:bg-gray-900/98 backdrop-blur-md"
+                    : "top-0 mx-0 rounded-none p-5 shadow-none bg-[#F3F3F3] dark:bg-gray-900"
+                }`}>
                 <div className="w-full max-w-full tab:hidden">
                     {/* Üst Logo və İconlar */}
                     <div className="justify-between m-auto flex items-center mb-2 sm:mb-3 min-w-0">

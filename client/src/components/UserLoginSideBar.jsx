@@ -49,7 +49,7 @@ function UserLoginSideBar({ userStatus, setUserStatusSideBar}) {
 
   return (
     <>
-        <div onClick={() => setUserStatusSideBar(false)} className={`${userStatus ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} bg-black/50 inset-0 fixed transition-all duration-700 ease-in-out z-10`}>
+        <div onClick={() => setUserStatusSideBar(false)} className={`${userStatus ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} bg-black/50 inset-0 fixed transition-all duration-700 ease-in-out z-40`}>
              <div onClick={(e) => e.stopPropagation()} className={`${userStatus ? 'right-0' : '-right-250'}  z-50 tab:w-full xl:w-112.5 w-150 overflow-scroll lg:w-112.5  md:w-full  transition-all  duration-1000 dark:bg-gray-800 dark:text-[#01b4bc]  bg-[#fff] fixed h-full  `}>   
             {   userJson ?  
                 <div className="p-5">

@@ -67,7 +67,7 @@ function CatalogSideBar({catalogStatus , setCatalogSideBar}) {
   
   return (
     <>
-      <div onClick={() => setCatalogSideBar(false)} className={`${catalogStatus ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} bg-black/50 fixed inset-0 transition-all duration-500 z-10`}>
+      <div onClick={() => setCatalogSideBar(false)} className={`${catalogStatus ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'} bg-black/50 fixed inset-0 transition-all duration-500 z-40`}>
             <div onClick={(e) => e.stopPropagation()} className={`${catalogStatus ? 'translate-x-0' : '-translate-x-full'} xl:w-125 md:w-125  lg:w-125 h-full w-150  bg-[#fff] dark:bg-gray-800 dark:text-[#01b4bc] top-0 left-0 fixed duration-700 transform transition-transform ease-in-out overflow-auto z-50`}>
               <div className="absolute right-5 top-5">
                   <HiMiniXMark onClick={() => setCatalogSideBar(false)} className="hover:text-[#7E00F3] transition-colors cursor-pointer p-2" size={70} />
