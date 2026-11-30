@@ -84,7 +84,7 @@ function Header({ status , setStatus, setSearchValue}) {
             />
             <header className={`sticky z-30 transition-all duration-500 ease-out dark:text-[#01b4bc] ${
                     scrolled
-                    ? "top-[10px] mx-[10px] rounded-2xl p-3 shadow-2xl bg-[#F3F3F3]/20 dark:bg-gray-900/98 backdrop-blur-md"
+                    ? "top-[10px] mx-[10px] rounded-2xl p-3 shadow-2xl bg-[#F3F3F3]/20 dark:bg-gray-900/95 backdrop-blur-md"
                     : "top-0 mx-0 rounded-none p-5 shadow-none bg-[#F3F3F3] dark:bg-gray-900"
                 }`}>
                 <div className="w-full max-w-full tab:hidden">
