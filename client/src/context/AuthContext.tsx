@@ -1,33 +1,49 @@
 /* eslint-disable react-refresh/only-export-components */
-import React, { createContext, useContext, useState } from 'react';
+import  { createContext, useContext, useState, type ReactNode } from 'react';
 import { useNavigate } from 'react-router-dom';
+import type { AuthResponse, User } from '../types/api';
 
-export const authContext = createContext();
+interface AuthContextValue {
+    userJson: User | null;
+    isAdmin: boolean;
+    login: (data: AuthResponse) => void;
+    logout: () => void;
+};
 
-export const useAuth = () => useContext(authContext);
+export const authContext = createContext<AuthContextValue | undefined>(undefined);
+
+export const useAuth = (): AuthContextValue => {
+    const ctx = useContext(authContext);
+    if (!ctx) throw new Error("useAuth must be used inside <AuthContext>");
+    return ctx;
+};
+
+
 
 // Köhnə formatın (massiv) və tokensin qalıqların təmizlənməsi.
-function readStoredUser() {
+function readStoredUser(): User | null {
     try {
-        const user = JSON.parse(localStorage.getItem("user"));
+        const raw = localStorage.getItem("user");
         const token = localStorage.getItem("token");
+        const user: unknown = raw ? JSON.parse(raw) : null;
+
         if (!user || !token || Array.isArray(user)) {
             localStorage.removeItem("user");
             localStorage.removeItem("token");
             return null;
         };
-        return user;
+        return user as User;
     } catch {
         return null
     };
 };
 
-function AuthContext({ children }) {
+function AuthContext({ children }: { children: ReactNode }) {
 
-    const [userJson , setUser] = useState(readStoredUser);
+    const [userJson , setUser] = useState<User | null>(readStoredUser);
     const navigate = useNavigate();
 
-    function login({ user, token }){
+    function login({ user, token }: AuthResponse){
         localStorage.setItem("token" , token);
         localStorage.setItem("user" , JSON.stringify(user));
         setUser(user);

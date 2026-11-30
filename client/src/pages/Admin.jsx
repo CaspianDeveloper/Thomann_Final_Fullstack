@@ -281,7 +281,7 @@ function Admin() {
       <div className="container p-2 mx-auto sm:p-4">
           <div className="py-5 flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-2xl font-semibold capitalize">admin panel</h2>
-              <Link to="Thomann" className="underline">← Back to shop</Link>
+              <Link to="/Thomann" className="underline">← Back to shop</Link>
           </div>
           <div className="flex gap-3">
               <button className={tabClass("products")} onClick={() => setTab("products")}>Products</button>

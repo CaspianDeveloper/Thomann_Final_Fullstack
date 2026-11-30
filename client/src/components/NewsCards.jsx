@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react"
-import { getNewsCardsThomman } from "../services/ThommanServices";
+import { getNewsCardsThommann } from "../services/ThommanServices";
+
 
 function NewsCards() {
 
     const [newsData , setNewsData] = useState([]);
 
     useEffect(() => {
-        getNewsCardsThomman()
+        getNewsCardsThommann()
         .then(item => setNewsData(item))
     },[]);
 
