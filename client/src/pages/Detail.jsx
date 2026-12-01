@@ -70,7 +70,7 @@ function Detail() {
 
     return (
         <>
-        <div className="py-10 flex xl:justify-around lg:justify-around ex-sm:justify-center md:justify-center sm:justify-center flex-wrap dark:bg-gray-900 dark:text-[#01b4bc]">
+        <div className="py-10 px-10 flex xl:justify-around lg:justify-around ex-sm:justify-center md:justify-center sm:justify-center flex-wrap dark:bg-gray-900 dark:text-[#01b4bc]">
             <div>
                 <h3 className="font-semibold text-[2rem]">{dataObj.name}</h3>
                     <div className='flex gap-1 items-center py-3'>
