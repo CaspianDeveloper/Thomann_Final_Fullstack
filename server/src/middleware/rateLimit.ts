@@ -6,7 +6,9 @@ export const authLimiter = rateLimit({
     limit: 20,
     standardHeaders: "draft-7",
     legacyHeaders: false,
-    skip: () => process.env.NODE_ENV === "test", // testlər yüzlərlə sorğu göndərir
+    // Testlər yüzlərlə sorğu göndərir, ona görə limiter söndürülür;
+    // yalnız rate-limit testi onu qəsdən açır.
+    skip: () => process.env.NODE_ENV === "test" &&  process.env.RATE_LIMIT_TEST !== "1", 
     handler: (_req, res) => {
         res.status(429).json({
             error: { code: "TOO_MANY_REQUESTS", message: "Too many attemps, please try again later" },

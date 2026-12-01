@@ -6,14 +6,14 @@ An online musical-instruments shop. React frontend + REST API (Express 5, TypeSc
 - **Live API:** https://thomann-final-fullstack.onrender.com, docs at [`/docs`](https://thomann-final-fullstack.onrender.com/docs)
 
 
-> The API runs on Render's free tier nd sleeps after 15 minutes of inactivity, so the first request can take up to a minute.
+> The API runs on Render's free tier and sleeps after 15 minutes of inactivity, so the first request can take up to a minute.
 
 ## Features
 
 - Register / login with JWT, roles `USER` and  `ADMIN`
 - Catalog with server-side pagination, search, filters (category, brand,  price) and sorting
 - Cart, wishlist and orders stored per user (transactional checkout, stock never goes negative), order history and cancellation.
-- - Admin: the API covers categories, products and order statuses; the frontend admin panel covers products and orders
+- Admin: the API covers categories, products and order statuses; the frontend admin panel covers products and orders
 - Zod validation on every endpoint, one error format, OpenAPI docs at `/docs
 - Rate limiting on login and register , security headers (helmet)
 - More than 40 Vitest tests against a real PostgreSQL database
