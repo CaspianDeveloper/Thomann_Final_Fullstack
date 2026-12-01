@@ -1,9 +1,12 @@
-import HighlightSlider from "./HighLightSlider"
+import HighlightSlider from "./HighLightSlider";
 import { TfiAngleUp } from "react-icons/tfi";
 import TopBrandsSlider from "./TopBrandsSlider";
 import OffersSlider from "./OffersSlider";
 import OwnWordsSlider from "./OwnWordsSlider"
 import NewsCards from "./NewsCards";
+import  Pagination  from "./Pagination";
+import  FilterSideBar  from "./FilterSidebar";
+import { useEffect , useMemo, useRef, useState } from "react";
 import { MdOutlineFacebook } from "react-icons/md";
 import { AiOutlineMail } from "react-icons/ai";
 import { GoMegaphone } from "react-icons/go";
@@ -11,9 +14,7 @@ import thomannNewsLetter from "../assets/50x50-envelope-newsletter-contest-engli
 import { IoCheckmark } from "react-icons/io5";
 import FeedBackSlider from "./FeedBackSlider";
 import ProductsCard from "./ProductsCard";
-import { useEffect , useRef, useState } from "react";
 import toast from "react-hot-toast";
-import Pagination from "./Pagination";
 import { getCategoryList, getProductsPage } from "../services/ProductServices";
 import { useNavigate ,useParams } from "react-router";
 import {  useThomman } from "../context/DataContext";
@@ -40,6 +41,9 @@ function Main({ status , searchInpValue}) {
   const [categories , setCategories] = useState([]);
   const [search, setSearch] = useState("");
   const [sort , setSort] = useState("newest");
+  const [brand , setBrand] = useState("");
+  const [draft , setDraft] = useState({ name: "", minPrice: "", maxPrice: "" });
+  const [text , setText] = useState(draft);
   const [loading , setLoading] = useState(true);
   const gridRef = useRef(null);
   const [showScrollButton , setShowScrollButton] = useState(false);
@@ -56,8 +60,45 @@ function Main({ status , searchInpValue}) {
     return () => clearTimeout(t);
   },[searchInpValue]);
 
-  // Kateqoriya və axtarış dəyişəndə 1-ci səhifəyə qayıt
-  useEffect(() => { setPage(1); }, [category, search, sort]);
+  // Ad və qiymət sahələri yazılarkən hər hərfə sorğu getməsin deyə 450 ms gecikdirilir.
+  useEffect(() => {
+    const t = setTimeout(() => setText(draft) , 450);
+    return () => clearTimeout(t);
+  } ,[draft]);
+  
+  // Panel adı boşdurs, başlıqdakı axtarış işləyir.
+  const effectiveSearch = text.name.trim() || search;
+  const minPrice = text.minPrice !== "" ? Number(text.minPrice) : undefined;
+  const maxPrice = text.maxPrice !== "" ? Number(text.maxPrice) : undefined;
+
+  // Brend siyahısı mövcud məhsullardan çıxarılır; kateqoriya seçiləndə  ona görə daralır.
+  const brandOptions = useMemo(() => {
+    const list = category ? products.filter((p) => p.category === category) : products;
+    return [...new Set(list.map((p) => p.brand).filter(Boolean))].sort();
+  }, [products, category]);
+
+  // Kateqoriya dəyişəndə artıq uyğun gəlməyən brend seçimi təmizlənir.
+  useEffect(() => {
+    if (brand && brandOptions.length && !brandOptions.includes(brand)) setBrand("");
+  },[brandOptions, brand]);
+
+  function handleFilterChange(patch) {
+    if ("brand" in patch) setBrand(patch.brand);
+    else setDraft((d) => ({ ...d, ...patch}));
+  };  
+
+  function handleCategoryChange(name) {
+    navigate(name ? `/Thomann/${encodeURIComponent(name)}` : "/Thomann");
+  };
+
+  function clearFilters() {
+    setDraft({ name: "", minPrice: "", maxPrice: "" });
+    setBrand("");
+    if (category) navigate("/Thomann");
+  };
+
+  // Hər hansı filtr dəyişəndə 1-ci səhifəyə qayıt
+  useEffect(() => {setPage(1);},[category, effectiveSearch, sort, brand, minPrice, maxPrice]);
 
   useEffect(() => {
     const slug = category ? categories.find((c) => c.name === category)?.slug : undefined;
@@ -69,12 +110,12 @@ function Main({ status , searchInpValue}) {
     };
     let cancelled = false;
     setLoading(true);
-    getProductsPage({ page, limit: LIMIT, search: search || undefined, category: slug, sort })
+    getProductsPage({ page, limit: LIMIT, search: effectiveSearch || undefined, category: slug, brand: brand || undefined, minPrice, maxPrice, sort })
         .then((d) => { if (!cancelled) setPageData(d) })
         .catch((e) => toast.error(e.message))
         .finally(() => { if (!cancelled) setLoading(false); });
     return () => { cancelled = true };
-  }, [page, search, category, categories, sort]);
+  }, [page, effectiveSearch, category, categories, sort, brand, minPrice, maxPrice]);
   function handlePageChange(p) {
       setPage(p);
       gridRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -140,33 +181,49 @@ function Main({ status , searchInpValue}) {
             
               <>
                   <h4 ref={gridRef} className="text-center text-[2rem] font-bold underline underline-offset-6 pt-20 lg:p-0 xl:p-0 decoration-[#7E00F3] dark:bg-gray-900 dark:text-[#01b4bc]">Products</h4>
-                  <div className="flex flex-col gap-3 px-5 pt-5 sm:flex-row sm:items-center sm:justify-between dark:bg-gray-900 dar:text-[#01b4bc]">
-                    <p className="text-lg dark:text-[#01b4bc]">
-                      {pageData ? `${pageData.total} product${pageData.total === 1 ? "" : "s"}` : "Loading..."}
-                    </p>
-                    <label className="flex flex-col gap-1 text-base font-semibold sm:flex-row sm:items-center sm:gap-3 dark:text-[#01b4bc]">
-                      Sort by
-                      <select 
-                        value={sort}
-                        onChange={(e) => setSort(e.target.value)}
-                        className="w-full min-h-12 rounded-full border border-gray-300 bg-white px-5 py-2 text-lg font-normal text-gray-900 outline-0 focus:ring-2 focus:ring-[#7E00F3] sm:w-auto dark:border-[#01b4bc] dark:bg-gray-800 dark:text-[#01b4bc] dark:focus:ring-[#01b4bc]"
-                      >
-                        {SORT_OPTIONS.map((o) => (
-                          <option key={o.value} value={o.value}>{o.label}</option>
-                        ))}
-                      </select>
-                    </label>
+                  <div className="px-5 pt-5 dark:bg-gray-900 lg:flex lg:items-start lg:gap-6">
+                    <FilterSideBar 
+                      brands={brandOptions}
+                      categories={categories}
+                      activeCategory={category}
+                      value={{...draft, brand}}
+                      onChange={handleFilterChange}
+                      onCategoryChange={handleCategoryChange}
+                      onClear={clearFilters}
+                    />
+
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-col gap-3 pt-5 sm:flex-row sm:items-center sm:justify-between lg:pt-0 dark:text-[#01b4bc]">
+                        <p className="text-lg dark:text-[#01b4bc]">
+                          {pageData ? `${pageData.total} product${pageData.total === 1 ? "" : "s"}` : "Loading..."}
+                        </p>
+                        <label className="flex flex-col gap-1 text-base font-semibold sm:flex-row sm:items-center sm:gap-3 dark:text-[#01b4bc]">
+                          Sort by
+                          <select  
+                            value={sort}
+                            onChange={(e) => setSort(e.target.value)}
+                            className="w-full min-h-12 rounded-full border border-gray-300 bg-white px-5 py-2 text-lg font-normal text-gray-900 outline-0 focus:ring-2 focus:ring-[#7E00F3] sm:w-auto dark:border-[#01b4bc] dark:bg-gray-800 dark:text-[#01b4bc] dark:focus:ring-[#01b4bc]"
+                          >
+                            {SORT_OPTIONS.map((o) => (
+                              <option key={o.value} value={o.value}>{o.label}</option>
+                            ))}
+                          </select>
+                        </label>
+                      </div>
+
+                      <div className={`flex justify-center flex-wrap gap-5 py-5 min-h-60 transition-opacity ${loading ? "opacity-50" : ""}`}> 
+                            { !pageData ? (
+                              <p className="py-10 text-2xl dark:text-[#01b4bc]">Loading...</p>
+                            ) : pageData.items.length === 0 ? (
+                              <p className="py-10 text-2xl dark:text-[#01b4bc]">No products found.</p>
+                            ) : (
+                              pageData.items.map((item) => <ProductsCard key={item.id} item={item} />)
+                            )}
+                      </div>
+
+                      <Pagination page={pageData?.page ?? page} totalPages={pageData?.totalPages ?? 1} onChange={handlePageChange} />
+                    </div>
                   </div>
-                  <div className={`flex justify-center flex-wrap gap-5 py-5 dark:bg-gray-900 px-5 min-h-60 transition-opacity ${loading ? "opacity-50" : ""}`}>
-                    { !pageData ? (
-                      <p className="py-10 text-2xl dark:text-[#01b4bc]">Loading...</p>
-                    ) : pageData.items.length === 0 ? (
-                      <p className="py-10 text-2xl dark:text-[#01b4bc]">No products found.</p>
-                    ) : (
-                      pageData.items.map((item) => <ProductsCard key={item.id} item={item} />)
-                    )}
-                  </div>
-                    <Pagination page={pageData?.page ?? page} totalPages={pageData?.totalPages ?? 1} onChange={handlePageChange} />
              </>}
     {/* Products Maping Area  End */}
     {/* Product Highlights Section Start  */}
