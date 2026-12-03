@@ -75,7 +75,7 @@ function UserLoginSideBar({ userStatus, setUserStatusSideBar}) {
                             <input onChange={handleValues} className="w-full rounded p-[12px_8px_12px_16px] text-[2rem] lg:text-lg xl:text-lg text-black hover:outline-[#7E00F3] dark:hover:outline-[#01b4bc] dark:focus:outline-[#01b4bc] dark:focus:outline-2 dark:placeholder:text-[#01b4bc] dark:text-[#01b4bc] dark:bg-gray-700 dark:focus:ring-[#01b4bc] dark:hover:outline-2 focus:outline-[#7E00F3] focus:ring-[#7E00F3]  dark:focus:ring-2  focus:ring-offset-0  hover:outline-2" name="email" placeholder="Email adress*" type="email"/>
                         </div>
                         <div className="relative w-full">
-                            <label  className="absolute right-5 top-6">
+                            <label  className="absolute right-5 top-6 lg:top-2">
                                {
                                  eyeStatus ? 
                                         <LuEye onClick={handleEyeStatus} className="cursor-pointer rounded-full p-2 dark:text-gray-200 dark:hover:bg-[#01b4bc] dark:hover:text-gray-600 hover:bg-[#ccccccb8] text-[3rem] lg:text-[2.5rem] xl:text-[2.5rem]" /> :
